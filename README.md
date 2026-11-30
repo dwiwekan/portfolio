@@ -68,6 +68,10 @@ The exported copy in `cv/` is gitignored. `cv/index.html` is a generated text ve
 4. Run `python3 scripts/build.py`. It checks that every referenced image exists.
 
 Papers themselves (PDF, HWP, DOCX) stay in `private/`; the site only shows abstracts and figures.
+The exception is a paper you are free to share (for example, one not accepted anywhere): copy its PDF
+to `assets/documents/papers/<name>.pdf` and set `"pdf"` on its entry in `data/publications.json`. The
+build then adds a "Read the paper (PDF)" button to the project page and PDF links to the publication
+lists, the CV page and `llms.txt`.
 
 ## Deploy
 

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JourneyPaper | Ida Bagus Dwiweka Naratama</title>
+<meta name="description" content="A web app for keeping reading notes on research papers, with a searchable library, a block editor with LaTeX, and notes that can be shared publicly.">
+<meta name="author" content="Ida Bagus Dwiweka Naratama">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dwiwekan.github.io/portfolio/projects/journeypaper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ida Bagus Dwiweka Naratama">
+<meta property="og:title" content="JourneyPaper | Ida Bagus Dwiweka Naratama">
+<meta property="og:description" content="A web app for keeping reading notes on research papers, with a searchable library, a block editor with LaTeX, and notes that can be shared publicly.">
+<meta property="og:url" content="https://dwiwekan.github.io/portfolio/projects/journeypaper/">
+<meta property="og:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/journeypaper/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JourneyPaper | Ida Bagus Dwiweka Naratama">
+<meta name="twitter:description" content="A web app for keeping reading notes on research papers, with a searchable library, a block editor with LaTeX, and notes that can be shared publicly.">
+<meta name="twitter:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/journeypaper/cover.jpg">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="Plain-text profile for AI agents">
+<link rel="stylesheet" href="../../assets/design-system/styles.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dwiwekan.github.io/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dwiwekan.github.io/portfolio/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JourneyPaper",
+          "item": "https://dwiwekan.github.io/portfolio/projects/journeypaper/"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "JourneyPaper",
+      "url": "https://dwiwekan.github.io/portfolio/projects/journeypaper/",
+      "description": "A web app for keeping reading notes on research papers, with a searchable library, a block editor with LaTeX, and notes that can be shared publicly.",
+      "keywords": "JavaScript, FastAPI, PostgreSQL, Supabase, Google Cloud Run, GitHub Pages",
+      "image": "https://dwiwekan.github.io/portfolio/assets/images/projects/journeypaper/cover.jpg",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://dwiwekan.github.io/portfolio/#person",
+        "name": "Ida Bagus Dwiweka Naratama",
+        "url": "https://dwiwekan.github.io/portfolio/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <span class="nav-brand"><a href="../../">Dwiweka Naratama</a></span>
+      <a href="../../#projects">Projects</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#education">Education</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn btn-primary" href="../../assets/documents/Ida-Bagus-Dwiweka-Naratama-CV.pdf" type="application/pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / JourneyPaper</nav>
+  <article>
+    <header class="project-hero">
+      <p class="eyebrow">Personal project</p>
+      <h1>JourneyPaper</h1>
+      <p class="lede">A web app for keeping reading notes on research papers, with a searchable library, a block editor with LaTeX, and notes that can be shared publicly.</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>When</dt><dd>Nov 2026</dd></div><div><dt>Where</dt><dd>Personal project</dd></div></dl>
+    </header>
+    <div class="project-body">
+      <div>
+        <section class="prose" aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Overview</h2>
+      <p>I read a lot of papers for my research and wanted one place for my notes that I could search later. JourneyPaper gives each paper a card in a library and a page with a block editor, laid out in five sections: Introduction, Related Work, Method, Experiment Results and Conclusion. Notes can hold headings, lists, callouts, code, LaTeX equations and figures.</p>
+      <p>Search runs over titles, authors, tags and the text of the notes themselves, tolerates small typos, and supports quoted phrases and #tag filters, so a half-remembered term such as “Q-Former” finds the paper it came from. Notes start private and can be made public for others to read.</p>
+      <p>The front end is plain HTML, CSS and JavaScript modules, with no framework and no build step, hosted on GitHub Pages. The API is FastAPI on Google Cloud Run, with PostgreSQL and sign-in from Supabase; row-level security keeps each user&#x27;s papers private. Unit and integration tests cover both sides.</p>
+        </section>
+        <div class="media">
+      <figure>
+        <img src="../../assets/images/projects/journeypaper/library.webp" alt="The JourneyPaper library in dark mode: a search box, tag filters and a grid of paper cards with figures, authors, summaries and tags." width="908" height="809" loading="lazy" decoding="async">
+        <figcaption>The library: each card shows the paper&#x27;s figure, a one-line summary, tags and reading status.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/journeypaper/search.webp" alt="A search for Q-Former returning one paper card, with the matching sentence from the notes shown and the term highlighted." width="908" height="809" loading="lazy" decoding="async">
+        <figcaption>Searching the notes: “Q-Former” finds the paper and shows the sentence where it appears.</figcaption>
+      </figure>
+        </div>
+      </div>
+      <aside class="aside" aria-label="Project details">
+        <section><h2>Topics &amp; tools</h2><ul class="tags"><li class="tag tag-neutral">JavaScript</li><li class="tag tag-neutral">FastAPI</li><li class="tag tag-neutral">PostgreSQL</li><li class="tag tag-neutral">Supabase</li><li class="tag tag-neutral">Google Cloud Run</li><li class="tag tag-neutral">GitHub Pages</li></ul></section>
+<section><h2>Links</h2><div class="links"><a class="btn btn-secondary" href="https://dwiwekan.github.io/journeypaper/">Live app</a><a class="btn btn-secondary" href="https://github.com/dwiwekan/journeypaper">Source code</a></div></section>
+      </aside>
+    </div>
+  </article>
+  <nav class="pager" aria-label="More projects"><a class="prev" href="../scout-mini-scene-graph/"><small>← Previous</small>Open-Set 3D Scene Graphs on a Mobile Robot</a><a class="next" href="../text-summarization/"><small>Next →</small>Text Summarization with Textual Entailment</a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Ida Bagus Dwiweka Naratama · Seoul, South Korea</span>
+    <span><a href="mailto:dwiwekan@gmail.com">dwiwekan@gmail.com</a> · <a href="https://github.com/dwiwekan" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/dwiwekan/" rel="me">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>

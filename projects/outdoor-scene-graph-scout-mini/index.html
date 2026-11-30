@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outdoor 3D Scene Graph for AgileX Scout Mini Navigation | Ida Bagus Dwiweka Naratama</title>
+<meta name="description" content="A ROS 2 pipeline that builds a queryable 3D scene graph of an outdoor campus, so an AgileX Scout Mini can be sent to an object with a typed command such as “find a plant nearest to the door”.">
+<meta name="author" content="Ida Bagus Dwiweka Naratama">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dwiwekan.github.io/portfolio/projects/outdoor-scene-graph-scout-mini/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ida Bagus Dwiweka Naratama">
+<meta property="og:title" content="Outdoor 3D Scene Graph for AgileX Scout Mini Navigation | Ida Bagus Dwiweka Naratama">
+<meta property="og:description" content="A ROS 2 pipeline that builds a queryable 3D scene graph of an outdoor campus, so an AgileX Scout Mini can be sent to an object with a typed command such as “find a plant nearest to the door”.">
+<meta property="og:url" content="https://dwiwekan.github.io/portfolio/projects/outdoor-scene-graph-scout-mini/">
+<meta property="og:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/outdoor-scene-graph-scout-mini/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Outdoor 3D Scene Graph for AgileX Scout Mini Navigation | Ida Bagus Dwiweka Naratama">
+<meta name="twitter:description" content="A ROS 2 pipeline that builds a queryable 3D scene graph of an outdoor campus, so an AgileX Scout Mini can be sent to an object with a typed command such as “find a plant nearest to the door”.">
+<meta name="twitter:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/outdoor-scene-graph-scout-mini/cover.jpg">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="Plain-text profile for AI agents">
+<link rel="stylesheet" href="../../assets/design-system/styles.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dwiwekan.github.io/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dwiwekan.github.io/portfolio/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Outdoor 3D Scene Graph for AgileX Scout Mini Navigation",
+          "item": "https://dwiwekan.github.io/portfolio/projects/outdoor-scene-graph-scout-mini/"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Outdoor 3D Scene Graph for AgileX Scout Mini Navigation",
+      "url": "https://dwiwekan.github.io/portfolio/projects/outdoor-scene-graph-scout-mini/",
+      "description": "A ROS 2 pipeline that builds a queryable 3D scene graph of an outdoor campus, so an AgileX Scout Mini can be sent to an object with a typed command such as “find a plant nearest to the door”.",
+      "keywords": "ROS 2, Nav2, FAST-LIVO2, 3D scene graphs, GroundingDINO, SAM2, Qwen2.5-VL, AgileX Scout Mini",
+      "image": "https://dwiwekan.github.io/portfolio/assets/images/projects/outdoor-scene-graph-scout-mini/cover.jpg",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://dwiwekan.github.io/portfolio/#person",
+        "name": "Ida Bagus Dwiweka Naratama",
+        "url": "https://dwiwekan.github.io/portfolio/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <span class="nav-brand"><a href="../../">Dwiweka Naratama</a></span>
+      <a href="../../#projects">Projects</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#education">Education</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn btn-primary" href="../../assets/documents/Ida-Bagus-Dwiweka-Naratama-CV.pdf" type="application/pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Outdoor 3D Scene Graph for AgileX Scout Mini Navigation</nav>
+  <article>
+    <header class="project-hero">
+      <p class="eyebrow">Robotics &amp; AI Lab, Kwangwoon University</p>
+      <h1>Outdoor 3D Scene Graph for AgileX Scout Mini Navigation</h1>
+      <p class="lede">A ROS 2 pipeline that builds a queryable 3D scene graph of an outdoor campus, so an AgileX Scout Mini can be sent to an object with a typed command such as “find a plant nearest to the door”.</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Robotics engineer</dd></div><div><dt>When</dt><dd>Nov 2026</dd></div><div><dt>Where</dt><dd>Robotics &amp; AI Lab, Kwangwoon University</dd></div></dl>
+    </header>
+    <div class="project-body">
+      <div>
+        <section class="prose" aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Overview</h2>
+      <p>This project connects mapping, open-vocabulary perception, a language model and Nav2 so that an AgileX Scout Mini can be sent to an object by name outdoors. FAST-LIVO2 builds a colored 3D map from the robot&#x27;s Livox Mid-360 LiDAR, IMU and ZED camera. GroundingDINO and SAM2 label objects in the camera frames, the labels are projected into the 3D map, and the labelled points are clustered into object instances with their positions, sizes and spatial relations: a 3D scene graph.</p>
+      <p>An English command goes to Qwen2.5-VL-7B, which returns a small, typed task plan (which object, which relation such as nearest or farthest, and what to do if nothing matches). A rule-based guard checks that plan against the command and the objects in the map. Plain code then picks the object, samples approach poses around it, and asks Nav2 for reachable paths. The language model never outputs coordinates or velocity commands.</p>
+      <p>The video shows the whole loop on the real robot: given “Find a plant nearest to the door”, the Scout Mini picks the plant from the scene graph and drives to it across campus.</p>
+        </section>
+        <div class="media">
+      <figure>
+        <video controls preload="none" playsinline poster="../../assets/images/projects/outdoor-scene-graph-scout-mini/video-poster.jpg" width="1280" height="960">
+          <source src="../../assets/videos/outdoor-scene-graph-scout-mini.mp4" type="video/mp4">
+        </video>
+        <figcaption>The Scout Mini carrying out “Find a plant nearest to the door” on campus, with the planned path and the 3D map alongside (3× speed, no sound).</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/outdoor-scene-graph-scout-mini/mapping.webp" alt="RViz showing a colored 3D point cloud of campus buildings and trees, with the robot&#x27;s camera view and tracked points in a panel on the left." width="1371" height="742" loading="lazy" decoding="async">
+        <figcaption>FAST-LIVO2 building the colored 3D map of the campus in RViz, with the camera view and its tracked points on the left.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/outdoor-scene-graph-scout-mini/occupancy-map.webp" alt="RViz showing a 2D occupancy map of the outdoor area in white and grey, with the Nav2 panel on the left." width="727" height="428" loading="lazy" decoding="async">
+        <figcaption>The 2D occupancy map of the same area, which Nav2 uses for localization and path planning.</figcaption>
+      </figure>
+        </div>
+      </div>
+      <aside class="aside" aria-label="Project details">
+        <section><h2>Key results</h2><dl class="metrics"><div><dt>9 / 10</dt><dd>Commands planned correctly on the first try</dd></div><div><dt>12 / 12</dt><dd>Reachable approach poses per command</dd></div></dl></section>
+<section><h2>Topics &amp; tools</h2><ul class="tags"><li class="tag tag-neutral">ROS 2</li><li class="tag tag-neutral">Nav2</li><li class="tag tag-neutral">FAST-LIVO2</li><li class="tag tag-neutral">3D scene graphs</li><li class="tag tag-neutral">GroundingDINO</li><li class="tag tag-neutral">SAM2</li><li class="tag tag-neutral">Qwen2.5-VL</li><li class="tag tag-neutral">AgileX Scout Mini</li></ul></section>
+      </aside>
+    </div>
+  </article>
+  <nav class="pager" aria-label="More projects"><a class="prev" href="../llm-object-navigation/"><small>← Previous</small>LLM-Assisted Object Target Prediction for Navigation</a><a class="next" href="../scout-mini-simulator/"><small>Next →</small>Scout Mini Simulator</a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Ida Bagus Dwiweka Naratama · Seoul, South Korea</span>
+    <span><a href="mailto:dwiwekan@gmail.com">dwiwekan@gmail.com</a> · <a href="https://github.com/dwiwekan" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/dwiwekan/" rel="me">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>

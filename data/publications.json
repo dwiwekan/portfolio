@@ -1,14 +1,25 @@
 [
   {
-    "id": "conformal-under-review",
-    "title": "Calibrated Uncertainty for 3D Scene Graph Completion",
+    "id": "conformal-scene-graph-preprint",
+    "title": "Permutation-Invariant Graph-Space Conformal Prediction for 3D Scene Graph Completion",
+    "authors": ["Ida Bagus Dwiweka Naratama", "Junghyun Oh"],
+    "venue": "",
+    "venueShort": "",
+    "type": "conference",
+    "year": 2026,
+    "status": "Manuscript",
+    "project": "conformal-scene-graph"
+  },
+  {
+    "id": "kroc2027-branch-selection",
+    "title": "Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation",
     "authors": ["Ida Bagus Dwiweka Naratama", "Junghyun Oh"],
     "venue": "",
     "venueShort": "",
     "type": "conference",
     "year": null,
-    "status": "Under review",
-    "project": "conformal-scene-graph"
+    "status": "Manuscript",
+    "project": "uncertainty-aware-branch-selection"
   },
   {
     "id": "ijcas-uncertainty-exploration",
@@ -25,11 +36,14 @@
     "id": "iccas2026-latentsgc",
     "title": "Latent Flow Matching for Uncertainty-Aware 3D Scene Graph Completion from Partial Robot Observations",
     "authors": ["Ida Bagus Dwiweka Naratama", "I Made Putra Arya Winata", "Junghyun Oh"],
-    "venue": "International Conference on Control, Automation and Systems",
+    "venue": "Proceedings of the International Conference on Control, Automation, and Systems",
     "venueShort": "ICCAS 2026",
     "type": "conference",
     "year": 2026,
-    "status": "Accepted",
+    "date": "2026-10",
+    "location": "Sapporo, Japan",
+    "pages": "9–14",
+    "status": "Published",
     "project": "latent-flow-scene-graph"
   },
   {
@@ -56,7 +70,7 @@
     "date": "2025-11",
     "location": "Jeju, Korea",
     "pages": "273–274",
-    "url": "https://www.kicem.or.kr/pages_publications/journals_search.vm?FString=Simulation&purl=search&pageType=conf_journal&dbchoice=all&QU=Simulation",
+    "url": "https://www.auric.or.kr/user/rdoc/DocRdoc.aspx?returnVal=RD_R&dn=449197",
     "status": "Published",
     "project": "construction-site-quadruped"
   },

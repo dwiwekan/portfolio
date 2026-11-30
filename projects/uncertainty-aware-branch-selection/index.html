@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation | Ida Bagus Dwiweka Naratama</title>
+<meta name="description" content="A training-free check on a vision-language model&#x27;s navigation choices: when its own token probabilities show doubt, the robot takes the more probable branch, raising success from 31.0% to 41.0% on R2R-CE.">
+<meta name="author" content="Ida Bagus Dwiweka Naratama">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dwiwekan.github.io/portfolio/projects/uncertainty-aware-branch-selection/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ida Bagus Dwiweka Naratama">
+<meta property="og:title" content="Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation | Ida Bagus Dwiweka Naratama">
+<meta property="og:description" content="A training-free check on a vision-language model&#x27;s navigation choices: when its own token probabilities show doubt, the robot takes the more probable branch, raising success from 31.0% to 41.0% on R2R-CE.">
+<meta property="og:url" content="https://dwiwekan.github.io/portfolio/projects/uncertainty-aware-branch-selection/">
+<meta property="og:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/uncertainty-aware-branch-selection/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation | Ida Bagus Dwiweka Naratama">
+<meta name="twitter:description" content="A training-free check on a vision-language model&#x27;s navigation choices: when its own token probabilities show doubt, the robot takes the more probable branch, raising success from 31.0% to 41.0% on R2R-CE.">
+<meta name="twitter:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/uncertainty-aware-branch-selection/cover.jpg">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="Plain-text profile for AI agents">
+<link rel="stylesheet" href="../../assets/design-system/styles.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dwiwekan.github.io/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dwiwekan.github.io/portfolio/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation",
+          "item": "https://dwiwekan.github.io/portfolio/projects/uncertainty-aware-branch-selection/"
+        }
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "headline": "Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation",
+      "name": "Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ida Bagus Dwiweka Naratama"
+        },
+        {
+          "@type": "Person",
+          "name": "Junghyun Oh"
+        }
+      ],
+      "creativeWorkStatus": "Manuscript",
+      "url": "https://dwiwekan.github.io/portfolio/projects/uncertainty-aware-branch-selection/",
+      "description": "A training-free check on a vision-language model's navigation choices: when its own token probabilities show doubt, the robot takes the more probable branch, raising success from 31.0% to 41.0% on R2R-CE.",
+      "keywords": "Vision-and-language navigation, Vision-language models, Uncertainty estimation, Zero-shot, Topological graphs, Habitat, Qwen3-VL",
+      "image": "https://dwiwekan.github.io/portfolio/assets/images/projects/uncertainty-aware-branch-selection/cover.jpg"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <span class="nav-brand"><a href="../../">Dwiweka Naratama</a></span>
+      <a href="../../#projects">Projects</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#education">Education</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn btn-primary" href="../../assets/documents/Ida-Bagus-Dwiweka-Naratama-CV.pdf" type="application/pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation</nav>
+  <article>
+    <header class="project-hero">
+      <p class="eyebrow">Manuscript</p>
+      <h1>Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation</h1>
+      <p class="lede">A training-free check on a vision-language model&#x27;s navigation choices: when its own token probabilities show doubt, the robot takes the more probable branch, raising success from 31.0% to 41.0% on R2R-CE.</p>
+      <dl class="facts"><div><dt>Status</dt><dd>Manuscript</dd></div><div><dt>Role</dt><dd>First author</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Where</dt><dd>Robotics &amp; AI Lab, Kwangwoon University</dd></div></dl>
+    </header>
+    <div class="project-body">
+      <div>
+        <section class="prose" aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Overview</h2>
+      <p>In zero-shot vision-and-language navigation, a robot follows a natural-language instruction through a building it has never seen, with no navigation training. This work builds on agents that turn the robot&#x27;s surroundings into a topological graph as it moves and ask a vision-language model (VLM) which branch to take next. At a junction, though, the instruction and the camera views often leave more than one branch plausible, and the model still commits to a single answer after reasoning.</p>
+      <p>The method checks how much that answer should be trusted. It asks the VLM the same question again without the reasoning and reads its next-token probabilities over the open branches. If the reasoned choice turns out to be unlikely, the robot follows the most probable branch instead. Nothing is trained and no extra model is added. On the 100-episode OpenNav-100 subset of R2R-CE, averaged over three runs, this raised the success rate from 31.0% to 41.0% and SPL from 22.2% to 30.8% over a baseline using the same VLM.</p>
+        </section>
+        <div class="media">
+      <figure>
+        <img src="../../assets/images/projects/uncertainty-aware-branch-selection/method.webp" alt="Pipeline in four stages: four RGB-D views become a top-down map, skeleton and topological graph; a VLM reasons over the instruction, marked views, history and detected objects; token probabilities decide whether to keep the VLM&#x27;s choice or switch to the most probable branch; the robot moves to the selected waypoint and repeats." width="1470" height="382" loading="lazy" decoding="async">
+        <figcaption>Method overview. When the VLM&#x27;s token probabilities show high uncertainty in its reasoned choice, the robot switches to the most probable branch.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/uncertainty-aware-branch-selection/episode.webp" alt="Top-down trajectories for one episode. The baseline turns into a side corridor and stops 13.05 m from the goal. The proposed run is switched from forward to left at a junction and stops 2.38 m from the goal. RGB views are shown at numbered points along each path." width="1258" height="640" loading="lazy" decoding="async">
+        <figcaption>Episode 1061. At a junction the reasoning picks forward (P = 0.44), but left is more probable (P = 0.50). Taking left brings the robot within 2.38 m of the goal, versus 13.05 m for the baseline.</figcaption>
+      </figure>
+        </div>
+      </div>
+      <aside class="aside" aria-label="Project details">
+        <section><h2>Key results</h2><dl class="metrics"><div><dt>41.0%</dt><dd>Success rate on OpenNav-100 (R2R-CE)</dd></div><div><dt>30.8%</dt><dd>SPL</dd></div><div><dt>+10.0</dt><dd>SR points over the same-VLM baseline</dd></div></dl></section>
+<section><h2>Paper</h2><div class="citation">
+        <p><strong>Topological Branch Selection under Uncertainty for Zero-Shot Vision-and-Language Navigation</strong></p>
+        <p><strong>Ida Bagus Dwiweka Naratama</strong>, Junghyun Oh</p>
+        
+        
+        <p><span class="tag status-review">Manuscript</span></p>
+      </div></section>
+<section><h2>Topics &amp; tools</h2><ul class="tags"><li class="tag tag-neutral">Vision-and-language navigation</li><li class="tag tag-neutral">Vision-language models</li><li class="tag tag-neutral">Uncertainty estimation</li><li class="tag tag-neutral">Zero-shot</li><li class="tag tag-neutral">Topological graphs</li><li class="tag tag-neutral">Habitat</li><li class="tag tag-neutral">Qwen3-VL</li></ul></section>
+      </aside>
+    </div>
+  </article>
+  <nav class="pager" aria-label="More projects"><a class="prev" href="../conformal-scene-graph/"><small>← Previous</small>Permutation-Invariant Graph-Space Conformal Prediction for 3D Scene Graph Completion</a><a class="next" href="../uncertainty-map-exploration/"><small>Next →</small>Transforming Explicit Map Prediction into Uncertainty Exploration for Object Goal Navigation</a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Ida Bagus Dwiweka Naratama · Seoul, South Korea</span>
+    <span><a href="mailto:dwiwekan@gmail.com">dwiwekan@gmail.com</a> · <a href="https://github.com/dwiwekan" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/dwiwekan/" rel="me">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>

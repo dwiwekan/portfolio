@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout Mini Simulator | Ida Bagus Dwiweka Naratama</title>
+<meta name="description" content="An open-source Gazebo simulation of the AgileX Scout Mini with a Livox Mid-360 and ZED 2i, ready for SLAM, Nav2 and autonomous frontier exploration.">
+<meta name="author" content="Ida Bagus Dwiweka Naratama">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dwiwekan.github.io/portfolio/projects/scout-mini-simulator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ida Bagus Dwiweka Naratama">
+<meta property="og:title" content="Scout Mini Simulator | Ida Bagus Dwiweka Naratama">
+<meta property="og:description" content="An open-source Gazebo simulation of the AgileX Scout Mini with a Livox Mid-360 and ZED 2i, ready for SLAM, Nav2 and autonomous frontier exploration.">
+<meta property="og:url" content="https://dwiwekan.github.io/portfolio/projects/scout-mini-simulator/">
+<meta property="og:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/scout-mini-simulator/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scout Mini Simulator | Ida Bagus Dwiweka Naratama">
+<meta name="twitter:description" content="An open-source Gazebo simulation of the AgileX Scout Mini with a Livox Mid-360 and ZED 2i, ready for SLAM, Nav2 and autonomous frontier exploration.">
+<meta name="twitter:image" content="https://dwiwekan.github.io/portfolio/assets/images/projects/scout-mini-simulator/cover.jpg">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="../../llms.txt" title="Plain-text profile for AI agents">
+<link rel="stylesheet" href="../../assets/design-system/styles.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dwiwekan.github.io/portfolio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dwiwekan.github.io/portfolio/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Scout Mini Simulator",
+          "item": "https://dwiwekan.github.io/portfolio/projects/scout-mini-simulator/"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Scout Mini Simulator",
+      "url": "https://dwiwekan.github.io/portfolio/projects/scout-mini-simulator/",
+      "description": "An open-source Gazebo simulation of the AgileX Scout Mini with a Livox Mid-360 and ZED 2i, ready for SLAM, Nav2 and autonomous frontier exploration.",
+      "keywords": "ROS 2, Gazebo, Nav2, SLAM, Frontier exploration, Livox Mid-360, ZED 2i, AgileX Scout Mini",
+      "image": "https://dwiwekan.github.io/portfolio/assets/images/projects/scout-mini-simulator/cover.jpg",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://dwiwekan.github.io/portfolio/#person",
+        "name": "Ida Bagus Dwiweka Naratama",
+        "url": "https://dwiwekan.github.io/portfolio/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <span class="nav-brand"><a href="../../">Dwiweka Naratama</a></span>
+      <a href="../../#projects">Projects</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#education">Education</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn btn-primary" href="../../assets/documents/Ida-Bagus-Dwiweka-Naratama-CV.pdf" type="application/pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Scout Mini Simulator</nav>
+  <article>
+    <header class="project-hero">
+      <p class="eyebrow">Robotics &amp; AI Lab, Kwangwoon University</p>
+      <h1>Scout Mini Simulator</h1>
+      <p class="lede">An open-source Gazebo simulation of the AgileX Scout Mini with a Livox Mid-360 and ZED 2i, ready for SLAM, Nav2 and autonomous frontier exploration.</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>Oct 2026</dd></div><div><dt>Where</dt><dd>Robotics &amp; AI Lab, Kwangwoon University</dd></div></dl>
+    </header>
+    <div class="project-body">
+      <div>
+        <section class="prose" aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Overview</h2>
+      <p>The AgileX Scout Mini&#x27;s public simulation ships with a 2D LiDAR, but our robot carries a Livox Mid-360 3D LiDAR and a ZED 2i stereo camera. This ROS 2 Humble and Gazebo Classic package puts both sensors on the simulated robot, so software can be tested in simulation with the same topics it will see on the real one.</p>
+      <p>It comes with slam_toolbox mapping, a Nav2 setup that filters the 3D point clouds by height to build its costmaps, and a frontier explorer that keeps driving to the nearest unexplored area until the map is complete. Two worlds are included: an obstacle arena and a park with hills, terraces and 5°–25° ramps, generated by a script so they are easy to change. Collision shapes and wheel friction were tuned so the simulation runs close to real time.</p>
+      <p>The repository is an overlay on the upstream ROS 2 port of the AgileX simulation: one setup script fetches it and applies the changes, and the same script can also pull in the drivers for the real robot.</p>
+        </section>
+        <div class="media">
+      <figure>
+        <img src="../../assets/images/projects/scout-mini-simulator/robot.webp" alt="The simulated Scout Mini, a four-wheeled robot with a LiDAR on a mast and a stereo camera at the front, in a Gazebo world." width="1107" height="831" loading="lazy" decoding="async">
+        <figcaption>The simulated Scout Mini with the Livox Mid-360 and ZED 2i.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/scout-mini-simulator/exploration.webp" alt="Left, an RViz occupancy map with inflated obstacle costs; right, the Gazebo view of the robot among boxes and walls." width="1234" height="774" loading="lazy" decoding="async">
+        <figcaption>Autonomous exploration in the obstacle arena: the slam_toolbox map and Nav2 costmap in RViz (left) and the robot in Gazebo (right).</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/images/projects/scout-mini-simulator/park.webp" alt="A simulated park with trees, lamp posts, benches, hedges, terraces and concrete ramps, with the small robot in the foreground." width="923" height="820" loading="lazy" decoding="async">
+        <figcaption>The park world, with terraces and ramps for testing on uneven ground.</figcaption>
+      </figure>
+        </div>
+      </div>
+      <aside class="aside" aria-label="Project details">
+        <section><h2>Key results</h2><dl class="metrics"><div><dt>0.95×</dt><dd>Real-time factor in the obstacle arena</dd></div><div><dt>2</dt><dd>Sensors added: Livox Mid-360 and ZED 2i</dd></div></dl></section>
+<section><h2>Topics &amp; tools</h2><ul class="tags"><li class="tag tag-neutral">ROS 2</li><li class="tag tag-neutral">Gazebo</li><li class="tag tag-neutral">Nav2</li><li class="tag tag-neutral">SLAM</li><li class="tag tag-neutral">Frontier exploration</li><li class="tag tag-neutral">Livox Mid-360</li><li class="tag tag-neutral">ZED 2i</li><li class="tag tag-neutral">AgileX Scout Mini</li></ul></section>
+<section><h2>Links</h2><div class="links"><a class="btn btn-secondary" href="https://github.com/dwiwekan/scout_mini_simulator">Source code</a></div></section>
+      </aside>
+    </div>
+  </article>
+  <nav class="pager" aria-label="More projects"><a class="prev" href="../outdoor-scene-graph-scout-mini/"><small>← Previous</small>Outdoor 3D Scene Graph for AgileX Scout Mini Navigation</a><a class="next" href="../scout-mini-scene-graph/"><small>Next →</small>Open-Set 3D Scene Graphs on a Mobile Robot</a></nav>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Ida Bagus Dwiweka Naratama · Seoul, South Korea</span>
+    <span><a href="mailto:dwiwekan@gmail.com">dwiwekan@gmail.com</a> · <a href="https://github.com/dwiwekan" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/dwiwekan/" rel="me">LinkedIn</a> · <a href="../../llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+</body>
+</html>

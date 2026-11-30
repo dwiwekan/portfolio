@@ -40,8 +40,11 @@ def load(name):
 
 P = load("profile.json")
 PROJECTS = load("projects.json")
-PUBS = load("publications.json")
-PUB_BY_ID = {p["id"]: p for p in PUBS}
+ALL_PUBS = load("publications.json")
+PUB_BY_ID = {p["id"]: p for p in ALL_PUBS}
+# A "Manuscript" isn't public yet: its project page shows it, but it stays out of the
+# publication lists, counts, CV and llms.txt.
+PUBS = [p for p in ALL_PUBS if p["status"] != "Manuscript"]
 PROJ_BY_SLUG = {p["slug"]: p for p in PROJECTS}
 SITE = P["siteUrl"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -169,6 +172,8 @@ def scholarly_ld(pub, url=None):
         obj["sameAs"] = "https://doi.org/" + pub["doi"]
     elif pub.get("url"):
         obj["sameAs"] = pub["url"]
+    if pub.get("pdf"):
+        obj["encoding"] = {"@type": "MediaObject", "contentUrl": SITE + pub["pdf"], "encodingFormat": "application/pdf"}
     if url:
         obj["url"] = url
     return obj
@@ -266,6 +271,8 @@ def pub_item(pub, pre=""):
     links = []
     if proj:
         links.append(f'<a href="{pre}projects/{proj["slug"]}/">Abstract &amp; figures</a>')
+    if pub.get("pdf"):
+        links.append(f'<a href="{pre}{e(pub["pdf"])}" type="application/pdf">PDF</a>')
     if pub.get("doi"):
         links.append(f'<a href="https://doi.org/{e(pub["doi"])}">DOI {e(pub["doi"])}</a>')
     elif pub.get("url"):
@@ -437,12 +444,15 @@ def build_project(i, proj):
     facts += [("Role", proj["role"]), ("When", proj["period"]), ("Where", proj["context"])]
     facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in facts)
 
-    abstract = "\n".join(f"      <p>{e(p)}</p>" for p in proj["abstract"])
+    # "abstract" is the paper's own abstract; "overview" is a plain summary written for the site
+    # (used while a paper is under review, so the abstract isn't published verbatim).
+    is_abstract = pub is not None and "abstract" in proj
+    abstract = "\n".join(f"      <p>{e(p)}</p>" for p in proj.get("abstract") or proj["overview"])
     media = []
     if proj.get("video"):
         v = proj["video"]
         media.append(f"""      <figure>
-        <video controls preload="none" playsinline poster="{pre}{v['poster']}" width="1280" height="720">
+        <video controls preload="none" playsinline poster="{pre}{v['poster']}" width="{v.get('width', 1280)}" height="{v.get('height', 720)}">
           <source src="{pre}{v['src']}" type="video/mp4">
         </video>
         <figcaption>{e(v['caption'])}</figcaption>
@@ -458,7 +468,7 @@ def build_project(i, proj):
         <p><strong>{e(pub['title'])}</strong></p>
         <p>{authors_html(pub)}</p>
         {f'<p><em>{e(venue_line(pub))}</em></p>' if venue_line(pub) else ''}
-        {f'<p><a href="https://doi.org/{e(pub["doi"])}">DOI {e(pub["doi"])}</a></p>' if pub.get("doi") else f'<p><a href="{e(pub["url"])}">Paper listing</a></p>' if pub.get("url") else ''}
+        {f'<p><a href="{pre}{e(pub["pdf"])}" type="application/pdf">Full paper (PDF)</a></p>' if pub.get("pdf") else ''}{f'<p><a href="https://doi.org/{e(pub["doi"])}">DOI {e(pub["doi"])}</a></p>' if pub.get("doi") else f'<p><a href="{e(pub["url"])}">Paper listing</a></p>' if pub.get("url") else ''}
         <p><span class="tag {status_class(pub['status'])}">{e(pub['status'])}</span></p>
       </div></section>""")
     tags = "".join(f'<li class="tag tag-neutral">{e(t)}</li>' for t in proj["tags"])
@@ -482,12 +492,13 @@ def build_project(i, proj):
       <p class="eyebrow">{e(kicker(proj))}</p>
       <h1>{e(proj['title'])}</h1>
       <p class="lede">{e(proj['summary'])}</p>
-      <dl class="facts">{facts_html}</dl>
+      <dl class="facts">{facts_html}</dl>{f'''
+      <div class="actions"><a class="btn btn-primary" href="{pre}{e(pub["pdf"])}" type="application/pdf">Read the paper (PDF)</a></div>''' if pub and pub.get("pdf") else ''}
     </header>
     <div class="project-body">
       <div>
         <section class="prose" aria-labelledby="abstract-h">
-          <h2 id="abstract-h">{'Abstract' if pub else 'Overview'}</h2>
+          <h2 id="abstract-h">{'Abstract' if is_abstract else 'Overview'}</h2>
 {abstract}
         </section>
         <div class="media">
@@ -510,13 +521,14 @@ def build_project(i, proj):
             {"@type": "ListItem", "position": 3, "name": proj["title"], "item": url}]},
     ]
     work = {
-        "@type": "CreativeWork", "name": proj["title"], "url": url, "abstract": " ".join(proj["abstract"]),
+        "@type": "CreativeWork", "name": proj["title"], "url": url,
         "description": proj["summary"], "keywords": ", ".join(proj["tags"]), "image": SITE + cover,
         "creator": {"@type": "Person", "@id": SITE + "#person", "name": P["name"], "url": SITE},
     }
+    if "abstract" in proj:
+        work["abstract"] = " ".join(proj["abstract"])
     if pub:
-        work = {**scholarly_ld(pub, url), "abstract": work["abstract"], "description": work["description"],
-                "keywords": work["keywords"], "image": work["image"]}
+        work = {**scholarly_ld(pub, url), **{k: work[k] for k in ("abstract", "description", "keywords", "image") if k in work}}
     graph.append(work)
     title = f"{proj['title']} | {P['name']}"
     return page(path=f"projects/{proj['slug']}/", pre=pre, title=title, description=proj["summary"],
@@ -567,6 +579,10 @@ def cv_entry(title, org, when, place, bullets=(), details=()):
     </div>"""
 
 
+def cv_pdf_link(pub, pre):
+    return f' <a href="{pre}{e(pub["pdf"])}">PDF</a>.' if pub.get("pdf") else ""
+
+
 def build_cv():
     pre = "../"
     contact = " · ".join([
@@ -581,7 +597,8 @@ def build_cv():
     pubs = "\n".join(
         f"      <li>{authors_html(p)}. “{e(p['title'])}.”"
         f"{' <em>' + e(venue_line(p)) + '</em>.' if venue_line(p) else ''}"
-        f"{' DOI ' + e(p['doi']) + '.' if p.get('doi') else ''} <strong>{e(p['status'])}</strong>.</li>" for p in PUBS)
+        f"{' DOI ' + e(p['doi']) + '.' if p.get('doi') else ''}"
+        f"{cv_pdf_link(p, pre)} <strong>{e(p['status'])}</strong>.</li>" for p in PUBS)
     projs = "\n".join(
         f"      <li><strong>{e(p['title'])}</strong> ({e(p['period'])}). {e(p['summary'])}</li>"
         for p in PROJECTS if p["category"] == "engineering")
@@ -686,6 +703,8 @@ def llms_txt():
         line = f"- {p['title']}. {', '.join(p['authors'])}. {venue_line(p) + '. ' if venue_line(p) else ''}{p['status']}. {role}."
         if p.get("doi"):
             line += f" DOI: {p['doi']}."
+        if p.get("pdf"):
+            line += f" PDF: {SITE}{p['pdf']}"
         if p.get("project"):
             line += f" Abstract: {SITE}projects/{p['project']}/"
         L.append(line)
@@ -705,9 +724,10 @@ def write(rel, text):
 
 
 def main():
-    for p in PUBS:
+    for p in ALL_PUBS:
         assert P["name"] in p["authors"], p["id"]
         assert not p.get("project") or p["project"] in PROJ_BY_SLUG, p["id"]
+        assert not p.get("pdf") or (ROOT / p["pdf"]).exists(), p["pdf"]
     for p in PROJECTS:
         assert not p.get("publication") or p["publication"] in PUB_BY_ID, p["slug"]
         assert (ROOT / f"assets/images/projects/{p['slug']}/cover.jpg").exists(), p["slug"]
